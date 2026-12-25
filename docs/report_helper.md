@@ -39,19 +39,19 @@ flowchart TD
     Common["common.h<br/>共用 struct 定義與常數<br/>(UserProfile / WorkoutRecord / MealRecord / DailySummary)"]
     Main["main.c<br/>主程式選單與流程控制"]
 
-    subgraph Lib1["組員 A：自訂 Library 1 (數學計算)"]
+    subgraph Lib1["組員：范椲誠 / feature/fitness.calc<br/>自訂 Library 1 (數學計算)"]
         FC["fitness_calc.h / fitness_calc.c<br/>BMI, BMR, TDEE, Epley 1RM, 平均與標準差"]
         MathH["標準數學函式庫 math.h<br/>pow() / sqrt() / round()"]
         FC --> MathH
     end
 
-    subgraph Lib2["組員 B：自訂 Library 2 (資料存取)"]
+    subgraph Lib2["組員：符畇鋐 / feature/data-io<br/>自訂 Library 2 (資料存取)"]
         DIO["data_io.h / data_io.c<br/>CSV 讀寫、新增/刪除/查詢、匯出週報"]
         Files["data/ 相對路徑文字檔<br/>profile.txt / workouts.txt / meals.txt / summary.txt"]
         DIO --> Files
     end
 
-    subgraph Lib3["組員 C：自訂 Library 3 (介面互動)"]
+    subgraph Lib3["組長：吳竑諭 / feature/ui-main<br/>自訂 Library 3 (介面互動) + 主程式"]
         UI["ui_helper.h / ui_helper.c<br/>彩色輸出、提示音、載入動畫、長條圖、防呆輸入"]
         WinAPI["Win32 API windows.h (#ifdef _WIN32)<br/>SetConsoleOutputCP / SetConsoleTextAttribute / Beep / Sleep"]
         UI --> WinAPI
