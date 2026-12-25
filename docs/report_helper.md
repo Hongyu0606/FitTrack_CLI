@@ -1,6 +1,6 @@
-# FitTrack CLI 期末專題報告小幫手 (`docs/report_helper.md`)
+# FitTrack CLI 系統架構與技術說明
 
-這份文件整理了本專題的**系統流程圖**、**模組架構圖**、**課堂核心技術對應**、**自訂 Library 設計理由**，以及 **課外延伸技術（`math.h` 與 Win32 API）** 的白話解說，可直接貼進投影片或書面報告中，也方便口頭 Demo 時快速回答老師提問。
+本文件說明 FitTrack CLI（智慧健身與飲食熱量管理系統）的系統流程、模組分工、核心技術實作、自訂 Library 設計以及編譯執行方式。
 
 ---
 
@@ -69,9 +69,9 @@ flowchart TD
 
 ---
 
-## 三、課堂核心技術對應表（口頭報告白話解說）
+## 三、核心技術對應表
 
-| 課堂技術 | 對應檔案與函式位置 | 白話解釋（可直接照念） |
+| 核心技術 | 對應檔案與函式位置 | 實作說明 |
 | :--- | :--- | :--- |
 | **1. 陣列 (Array) 與結構 (Struct)** | `common.h` (`WorkoutRecord`, `MealRecord`)<br>`main.c` (`workouts[MAX_WORKOUTS]`, `meals[MAX_MEALS]`)<br>`data_io.c` (`delete_workout`, `search_workouts_by_date`) | 用 `struct` 把同一筆紀錄的不同欄位（日期、動作、重量、次數、組數）打包在一起，再用固定大小陣列集中管理多筆資料。刪除資料時用 `for` 迴圈把後面的元素往前搬一格，維持陣列連續性。 |
 | **2. 指標 (Pointer)** | `data_io.c` (`add_workout`, `delete_workout`, `load_profile`)<br>`fitness_calc.c` (`calc_bmr`, `calc_tdee`, `calc_workout_volume`) | 當函式需要「直接修改呼叫端變數」（例如把 `workout_count` 加 1 或減 1）時，透過傳址呼叫（傳入 `int *count`）改寫原本的值；而只讀取不修改的大結構體則傳入 `const UserProfile *profile`，省記憶體又安全。 |
@@ -93,11 +93,11 @@ flowchart TD
 
 ---
 
-## 五、課外延伸技術說明
+## 五、延伸函式庫說明
 
 ### 1. `<math.h>` 數學函式庫（位於 `fitness_calc.c`）
 
-| 使用函式 | 應用功能 | 白話解釋 |
+| 使用函式 | 應用功能 | 實作說明 |
 | :--- | :--- | :--- |
 | `pow(x, 2.0)` | `calc_bmi()`、`calc_std_dev()` | 計算平方值。在 BMI 中用來算「身高(公尺)的平方」；在每日熱量標準差中用來算「每天熱量與平均值的差平方」。 |
 | `sqrt(x)` | `calc_std_dev()` | 計算平方根。把每日熱量的變異數開根號，得到標準差（Std Dev），用來判斷使用者每天吃進去的熱量穩不穩定。 |
@@ -107,7 +107,7 @@ flowchart TD
 
 > 為了讓使用 macOS 或 Linux 的組員也能順利編譯，所有 `<windows.h>` 呼叫皆已用 `#ifdef _WIN32 ... #else ... #endif` 條件編譯保護，非 Windows 環境會自動改用標準 ANSI 色碼與 `usleep`。
 
-| 使用函式 | 應用功能 | 白話解釋 |
+| 使用函式 | 應用功能 | 實作說明 |
 | :--- | :--- | :--- |
 | `SetConsoleOutputCP(65001)` / `SetConsoleCP(65001)` | `ui_init_console()` | 將 Windows 終端機編碼切為 UTF-8，避免在不同電腦上執行時發生字元亂碼。 |
 | `GetStdHandle` + `SetConsoleTextAttribute` | `ui_set_color()` / `ui_reset_color()` | 取得終端機輸出控制代碼並改變文字顏色：綠色代表正常/達標、黃色代表注意/提醒、紅色代表超標/輸入錯誤、青色代表標題。 |
