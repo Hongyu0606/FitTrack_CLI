@@ -1,0 +1,2 @@
+# name,gender,age,height_cm,weight_kg,activity_factor,daily_goal_kcal
+Alex Chen,M,19,175.0,68.5,1.55,2200.0

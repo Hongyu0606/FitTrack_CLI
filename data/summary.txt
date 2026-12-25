@@ -1,0 +1,33 @@
+====================================================
+          FitTrack CLI - Weekly Summary Report      
+====================================================
+
+[User Profile]
+  Name           : Alex Chen (M, 19 yrs)
+  Height / Weight: 175.0 cm / 68.5 kg
+  BMI            : 22.37 (Normal)
+  BMR / TDEE     : 1689 kcal / 2618 kcal
+  Daily Goal     : 2200 kcal
+
+[Workout Summary]
+  Total Sessions : 12 records
+  Total Volume   : 19005.0 kg
+  Best Est. 1RM  : 160.0 kg (Leg Press on 2026-12-19)
+
+[Nutrition Summary]
+  Total Meals    : 14 records across 7 days
+  Daily Mean     : 1490.0 kcal
+  Daily Std Dev  : 641.0 kcal
+
+[Daily Calorie Breakdown]
+  Date         |   Calories | Protein(g) | Status
+  -------------+------------+------------+---------
+  2026-12-18   |     2050.0 |      116.0 | ON GOAL
+  2026-12-19   |     1990.0 |      104.0 | ON GOAL
+  2026-12-20   |     2540.0 |       88.0 | OVER GOAL
+  2026-12-21   |     1020.0 |       65.0 | ON GOAL
+  2026-12-22   |      890.0 |       45.0 | ON GOAL
+  2026-12-23   |     1180.0 |       58.0 | ON GOAL
+  2026-12-24   |      760.0 |       46.0 | ON GOAL
+
+====================================================

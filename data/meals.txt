@@ -1,0 +1,15 @@
+# date,meal_type,food_name,calories,protein_g
+2026-12-18,Breakfast,Oatmeal with Eggs,480.0,26.0
+2026-12-18,Lunch,Chicken Breast Bento,720.0,48.0
+2026-12-18,Dinner,Salmon Rice Bowl,850.0,42.0
+2026-12-19,Breakfast,Greek Yogurt and Banana,420.0,22.0
+2026-12-19,Lunch,Beef Noodle Soup,920.0,38.0
+2026-12-19,Dinner,Grilled Chicken Salad,650.0,44.0
+2026-12-20,Breakfast,Whole Wheat Toast and Milk,510.0,20.0
+2026-12-20,Lunch,Pork Chop Rice,1050.0,36.0
+2026-12-20,Dinner,Tofu Vegetable Hotpot,980.0,32.0
+2026-12-21,Breakfast,Protein Shake and Apple,380.0,30.0
+2026-12-21,Lunch,Turkey Sandwich,640.0,35.0
+2026-12-22,Lunch,Teriyaki Chicken Bowl,890.0,45.0
+2026-12-23,Dinner,Steak with Sweet Potato,1180.0,58.0
+2026-12-24,Lunch,Poke Bowl with Tuna,760.0,46.0
